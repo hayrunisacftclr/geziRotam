@@ -1,0 +1,111 @@
+@model List<UserRoute>
+@{
+    ViewData["Title"] = "Gezi Rotam";
+    var totalFee = Model.Sum(r => r.Place?.EntranceFee ?? 0m);
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div>
+        <h1 class="gr-section-title">Gezi Rotam</h1>
+        <p class="gr-section-subtitle">
+            Rotanıza eklediğiniz durakları gezi sıranıza göre düzenleyebilirsiniz.
+        </p>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div id="grRouteSummary" class="d-flex flex-wrap gap-3 align-items-center bg-white border rounded-3 px-3 py-2" style="border-color: var(--gr-border) !important;">
+            <span class="small"><strong id="grRouteCount">@Model.Count</strong> Durak</span>
+            <span class="text-muted">|</span>
+            <span class="small">Tahmini Giriş Ücreti: <strong id="grRouteTotalFee">@(totalFee == 0 ? "Ücretsiz" : $"{totalFee:N0} TL")</strong></span>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div id="grRouteList">
+        <div class="gr-panel text-center py-5">
+            <h2 class="h5 mb-2">Gezi rotanızda henüz durak bulunmuyor</h2>
+            <p class="text-muted mb-4">Şehir sayfalarından beğendiğiniz mekanları ekleyerek kendi rotanızı planlamaya başlayın.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-gr-primary">Şehirleri Keşfet</a>
+        </div>
+    </div>
+}
+else
+{
+    <div id="grRouteList" class="d-flex flex-column gap-3">
+        @for (var i = 0; i < Model.Count; i++)
+        {
+            var item = Model[i];
+            var place = item.Place!;
+            var isFirst = i == 0;
+            var isLast = i == Model.Count - 1;
+
+            <article class="gr-stop-card">
+                <div class="row g-0 align-items-stretch">
+                    <div class="col-md-4 col-lg-3">
+                        <div class="gr-stop-media h-100">
+                            <img src="@place.ImageUrl"
+                                 alt="@place.PlaceName"
+                                 class="gr-card-img h-100"
+                                 data-fallback-img
+                                 data-fallback-title="@place.PlaceName"
+                                 onerror="handleImageFallback(this)" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-8 col-lg-9">
+                        <div class="p-3 p-md-4 d-flex flex-column h-100">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <span class="gr-stop-badge">@(i + 1). Durak</span>
+                                    <span class="gr-tag">@place.Category</span>
+                                    @if (place.City != null)
+                                    {
+                                        <a asp-controller="Cities" asp-action="Details" asp-route-id="@place.CityID" class="small text-muted">
+                                            @place.City.CityName
+                                        </a>
+                                    }
+                                </div>
+
+                                @if (place.Category != "Restoran")
+                                {
+                                    <span class="gr-fee">
+                                        @(place.EntranceFee == 0 ? "Ücretsiz" : $"{place.EntranceFee:N0} TL")
+                                    </span>
+                                }
+                            </div>
+
+                            <h2 class="h5 fw-semibold mb-2">@place.PlaceName</h2>
+                            <p class="gr-card-text mb-2">@place.Description</p>
+                            <p class="gr-meta-line mb-3"><strong>Adres:</strong> @place.Address</p>
+
+                            <div class="mt-auto pt-2 d-flex flex-wrap justify-content-between align-items-center gap-2 border-top" style="border-color: var(--gr-border) !important;">
+                                <div class="d-flex gap-2">
+                                    <form asp-controller="Routes" asp-action="MoveUp" method="post" class="m-0" data-api-move-route="@item.RouteID" data-api-direction="UP">
+                                        <input type="hidden" name="routeId" value="@item.RouteID" />
+                                        <button type="submit" class="btn btn-sm btn-gr-subtle" disabled="@isFirst">
+                                            &uarr; Yukarı Taşı
+                                        </button>
+                                    </form>
+                                    <form asp-controller="Routes" asp-action="MoveDown" method="post" class="m-0" data-api-move-route="@item.RouteID" data-api-direction="DOWN">
+                                        <input type="hidden" name="routeId" value="@item.RouteID" />
+                                        <button type="submit" class="btn btn-sm btn-gr-subtle" disabled="@isLast">
+                                            &darr; Aşağı Taşı
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <form asp-controller="Routes" asp-action="Remove" method="post" class="m-0" data-api-remove-route="@item.RouteID">
+                                    <input type="hidden" name="routeId" value="@item.RouteID" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Rotadan Çıkar</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+}

@@ -1,0 +1,129 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var hasSearch = !string.IsNullOrWhiteSpace(Model.SearchQuery);
+}
+
+<section class="gr-hero mb-5">
+    <img src="/görseller/hero-istanbul.jpg"
+         alt="İstanbul manzarası"
+         class="gr-hero-img"
+         data-fallback-img
+         data-fallback-mode="hero"
+         onerror="handleImageFallback(this)" />
+    <div class="gr-hero-overlay"></div>
+
+    <div class="gr-hero-content text-center">
+        <h1 class="gr-hero-title">Bir sonraki keşfin <em class="gr-hero-accent">neresi?</em></h1>
+        <p class="gr-hero-subtitle">
+            Şehirlerin görülmeye değer duraklarını, yöresel lezzetlerini inceleyin ve kendi gezi rotanızı oluşturun.
+        </p>
+
+        <form asp-controller="Home" asp-action="Index" method="get" class="gr-search-box d-flex align-items-center gap-2">
+            <input type="text"
+                   name="q"
+                   value="@Model.SearchQuery"
+                   class="form-control"
+                   placeholder="Şehir veya mekan ara (Örn: İstanbul, Galata, Harput...)"
+                   aria-label="Şehir veya mekan ara" />
+            <button type="submit" class="btn btn-gr-accent gr-search-btn px-4">Ara</button>
+            @if (hasSearch)
+            {
+                <a asp-controller="Home" asp-action="Index" class="btn btn-gr-subtle rounded-pill px-3">Temizle</a>
+            }
+        </form>
+    </div>
+</section>
+
+@if (hasSearch && Model.MatchingPlaces.Any())
+{
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+            <div>
+                <h2 class="gr-section-title">Eşleşen Mekanlar</h2>
+                <p class="gr-section-subtitle">"@Model.SearchQuery" aramasına uyan duraklar</p>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var place in Model.MatchingPlaces)
+            {
+                <div class="col">
+                    <article class="gr-card h-100">
+                        <div class="gr-card-media">
+                            <img src="@place.ImageUrl"
+                                 alt="@place.PlaceName"
+                                 class="gr-card-img"
+                                 data-fallback-img
+                                 data-fallback-title="@place.PlaceName"
+                                 onerror="handleImageFallback(this)" />
+                        </div>
+                        <div class="gr-card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="gr-tag">@place.Category</span>
+                                @if (place.Category != "Restoran")
+                                {
+                                    <span class="gr-fee">@(place.EntranceFee == 0 ? "Ücretsiz" : $"{place.EntranceFee:N0} TL")</span>
+                                }
+                            </div>
+                            <h3 class="gr-card-title">@place.PlaceName</h3>
+                            <p class="gr-meta-line">@place.City?.CityName</p>
+                            <p class="gr-card-text">@place.Description</p>
+                            <div class="mt-auto pt-2">
+                                <a asp-controller="Cities" asp-action="Details" asp-route-id="@place.CityID"
+                                   class="btn btn-sm btn-gr-outline w-100">Şehir Rehberine Git</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section>
+    <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+            <h2 class="gr-section-title">@(hasSearch ? "Eşleşen Şehirler" : "Öne Çıkan Şehirler")</h2>
+            <p class="gr-section-subtitle">
+                @(hasSearch ? $"\"{Model.SearchQuery}\" için şehir sonuçları" : "Gezilecek yerler ve yöresel lezzetler için bir şehir seçin")
+            </p>
+        </div>
+    </div>
+
+    @if (!Model.Cities.Any())
+    {
+        <div class="gr-panel text-center py-5">
+            <p class="mb-3 text-muted">Aradığınız ifadeyle eşleşen şehir bulunamadı.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-gr-primary">Tüm Şehirleri Gör</a>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var city in Model.Cities)
+            {
+                <div class="col">
+                    <article class="gr-card h-100">
+                        <div class="gr-card-media">
+                            <img src="@city.ImageUrl"
+                                 alt="@city.CityName"
+                                 class="gr-card-img"
+                                 data-fallback-img
+                                 data-fallback-title="@city.CityName"
+                                 onerror="handleImageFallback(this)" />
+                        </div>
+                        <div class="gr-card-body">
+                            <h3 class="gr-card-title">@city.CityName</h3>
+                            <p class="gr-card-text">@city.Description</p>
+                            <div class="mt-auto pt-2">
+                                <a asp-controller="Cities" asp-action="Details" asp-route-id="@city.CityID"
+                                   class="btn btn-gr-accent w-100">Şehri Keşfet</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>

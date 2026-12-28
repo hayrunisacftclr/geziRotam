@@ -1,0 +1,587 @@
+:root {
+    --gr-bg: #FFFDF9;
+    --gr-surface: #FFFFFF;
+    --gr-primary: #0F766E;
+    --gr-primary-hover: #115E59;
+    --gr-primary-soft: #CCFBF1;
+    --gr-accent: #F97316;
+    --gr-accent-hover: #EA580C;
+    --gr-accent-light: #FB923C;
+    --gr-text: #1E293B;
+    --gr-muted: #64748B;
+    --gr-border: #E5E7EB;
+    --gr-placeholder-bg: #F3EFE6;
+    --gr-placeholder-text: #64748B;
+    --gr-font-serif: 'Playfair Display', Georgia, serif;
+    --gr-font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --gr-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html, body {
+    background-color: var(--gr-bg);
+    color: var(--gr-text);
+    font-family: var(--gr-font-body);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--gr-font-heading);
+    color: var(--gr-text);
+}
+
+button, .btn, input, select, textarea {
+    font-family: var(--gr-font-body);
+}
+
+a {
+    color: var(--gr-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--gr-primary-hover);
+}
+
+/* Üst Menü */
+.gr-navbar {
+    background-color: var(--gr-surface);
+    border-bottom: 1px solid var(--gr-border);
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.gr-brand {
+    font-family: var(--gr-font-serif);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--gr-primary) !important;
+}
+
+.gr-navbar .nav-link {
+    font-family: var(--gr-font-body);
+    color: var(--gr-text);
+    font-weight: 500;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gr-navbar .nav-link:hover {
+    color: var(--gr-primary);
+    background-color: rgba(204, 251, 241, 0.55);
+}
+
+.gr-navbar .nav-link.active {
+    color: var(--gr-primary);
+    background-color: var(--gr-primary-soft);
+    font-weight: 600;
+}
+
+.gr-toggler {
+    border: 1px solid var(--gr-border);
+    color: var(--gr-text);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 999px;
+    background-color: var(--gr-bg);
+}
+
+/* Butonlar */
+.btn-gr-primary {
+    background-color: var(--gr-primary);
+    border-color: var(--gr-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-gr-primary:hover,
+.btn-gr-primary:focus {
+    background-color: var(--gr-primary-hover);
+    border-color: var(--gr-primary-hover);
+    color: #FFFFFF;
+}
+
+.btn-gr-accent {
+    background-color: var(--gr-accent);
+    border-color: var(--gr-accent);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-gr-accent:hover,
+.btn-gr-accent:focus {
+    background-color: var(--gr-accent-hover);
+    border-color: var(--gr-accent-hover);
+    color: #FFFFFF;
+}
+
+.btn-gr-outline {
+    background-color: transparent;
+    border: 1px solid var(--gr-primary);
+    color: var(--gr-primary);
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-gr-outline:hover,
+.btn-gr-outline:focus,
+.btn-gr-outline.active {
+    background-color: var(--gr-primary);
+    border-color: var(--gr-primary);
+    color: #FFFFFF;
+}
+
+.btn-gr-subtle {
+    background-color: var(--gr-bg);
+    border: 1px solid var(--gr-border);
+    color: var(--gr-text);
+    font-weight: 500;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-gr-subtle:hover {
+    background-color: #F1F5F9;
+    border-color: #CBD5E1;
+    color: var(--gr-text);
+}
+
+/* Hero Alanı (Akdeniz Turkuaz Gradient) */
+.gr-hero {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.95), rgba(17, 94, 89, 0.92));
+    box-shadow: 0 14px 36px rgba(15, 118, 110, 0.16);
+}
+
+.gr-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.gr-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.88), rgba(17, 94, 89, 0.78));
+    z-index: 2;
+}
+
+.gr-hero.hero-no-photo {
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.88), rgba(17, 94, 89, 0.78));
+}
+
+.gr-hero-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 3.5rem 1.5rem;
+    color: #FFFFFF;
+}
+
+.gr-hero-title {
+    font-family: var(--gr-font-serif);
+    font-size: clamp(2.05rem, 4vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #FFFFFF;
+    margin-bottom: 0.85rem;
+}
+
+.gr-hero-accent {
+    font-style: italic;
+    color: var(--gr-accent-light);
+}
+
+.gr-hero-subtitle {
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    font-size: 1.05rem;
+}
+
+.gr-search-box {
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: var(--gr-surface);
+    padding: 0.45rem 0.5rem 0.45rem 1rem;
+    border-radius: 50px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.gr-search-box .form-control {
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+    color: var(--gr-text);
+    padding-left: 0.5rem;
+    font-size: 0.98rem;
+}
+
+.gr-search-box .form-control::placeholder {
+    color: var(--gr-muted);
+}
+
+.gr-search-box .form-control:focus {
+    box-shadow: none;
+}
+
+.gr-search-btn {
+    border-radius: 50px;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    white-space: nowrap;
+}
+
+/* Şehir Detay Kapak Alanı */
+.gr-city-banner {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 310px;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.92), rgba(17, 94, 89, 0.86));
+    box-shadow: 0 12px 30px rgba(15, 118, 110, 0.14);
+}
+
+.gr-city-banner-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    z-index: 1;
+}
+
+.gr-city-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 118, 110, 0.16) 0%, rgba(17, 94, 89, 0.62) 100%);
+    z-index: 2;
+}
+
+.gr-city-banner-content {
+    position: relative;
+    z-index: 3;
+    padding: 2.25rem;
+    color: #FFFFFF;
+    max-width: 780px;
+}
+
+.gr-city-banner-content h1 {
+    font-family: var(--gr-font-serif);
+    color: #FFFFFF;
+}
+
+/* Kartlar ve Sabit Görsel Yüksekliği */
+.gr-card {
+    background-color: var(--gr-surface);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gr-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+}
+
+.gr-card-media {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background-color: var(--gr-placeholder-bg);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.gr-card-img {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gr-photo-fallback {
+    width: 100%;
+    height: 100%;
+    background-color: var(--gr-placeholder-bg);
+    color: var(--gr-placeholder-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--gr-border);
+}
+
+.gr-photo-fallback-title {
+    font-family: var(--gr-font-heading);
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--gr-text);
+    margin-bottom: 0.2rem;
+}
+
+.gr-photo-fallback-note {
+    font-size: 0.82rem;
+    color: var(--gr-placeholder-text);
+}
+
+.gr-card-body {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+.gr-card-title {
+    font-family: var(--gr-font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gr-text);
+    margin-bottom: 0.5rem;
+}
+
+.gr-card-text {
+    color: var(--gr-muted);
+    font-size: 0.93rem;
+    margin-bottom: 1rem;
+}
+
+.gr-meta-line {
+    font-size: 0.86rem;
+    color: var(--gr-muted);
+    margin-bottom: 0.5rem;
+}
+
+.gr-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gr-primary);
+    background-color: var(--gr-primary-soft);
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+}
+
+.gr-fee {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--gr-primary-hover);
+}
+
+/* Bölüm Başlıkları */
+.gr-section-title {
+    font-family: var(--gr-font-heading);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--gr-text);
+    letter-spacing: -0.015em;
+    margin-bottom: 0.25rem;
+}
+
+.gr-section-subtitle {
+    color: var(--gr-muted);
+    font-size: 0.96rem;
+    margin-bottom: 0;
+}
+
+/* Gezi Rotam Durak Kartı */
+.gr-stop-card {
+    background-color: var(--gr-surface);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gr-stop-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.gr-stop-badge {
+    display: inline-block;
+    background-color: var(--gr-accent);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+}
+
+.gr-stop-media {
+    width: 100%;
+    height: 220px;
+    background-color: var(--gr-placeholder-bg);
+    overflow: hidden;
+}
+
+/* Yönetim Paneli Sekme ve Tablolar */
+.gr-panel {
+    background-color: var(--gr-surface);
+    border: 1px solid var(--gr-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.gr-tabs .nav-link {
+    font-family: var(--gr-font-heading);
+    color: var(--gr-muted);
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 0.65rem 1.2rem;
+}
+
+.gr-tabs .nav-link.active {
+    color: var(--gr-primary);
+    background-color: var(--gr-surface);
+    border-color: var(--gr-border);
+    border-bottom-color: var(--gr-surface);
+}
+
+.gr-table th {
+    font-family: var(--gr-font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gr-muted);
+    background-color: var(--gr-bg);
+    border-bottom: 1px solid var(--gr-border);
+    white-space: nowrap;
+}
+
+.gr-table td {
+    vertical-align: middle;
+    border-color: var(--gr-border);
+    font-size: 0.92rem;
+}
+
+.gr-status-active {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gr-primary);
+    background-color: var(--gr-primary-soft);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+}
+
+.gr-status-passive {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gr-muted);
+    background-color: #F1F5F9;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+}
+
+.gr-thumb-wrap {
+    width: 68px;
+    height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--gr-placeholder-bg);
+    border: 1px solid var(--gr-border);
+}
+
+.gr-thumb-img {
+    width: 68px;
+    height: 48px;
+    object-fit: cover;
+    display: block;
+}
+
+.gr-thumb-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    color: var(--gr-placeholder-text);
+    background-color: var(--gr-placeholder-bg);
+}
+
+/* Bildirim Kutuları */
+.gr-alert {
+    background-color: var(--gr-surface);
+    border: 1px solid var(--gr-border);
+    border-left: 4px solid var(--gr-primary);
+    color: var(--gr-text);
+    border-radius: 12px;
+    padding: 0.85rem 1.1rem;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.gr-alert-error {
+    border-left-color: #DC2626;
+}
+
+/* Formlar */
+.form-control,
+.form-select {
+    border-color: var(--gr-border);
+    border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gr-primary);
+    box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.16);
+}
+
+/* Alt Bilgi */
+.gr-footer {
+    background-color: var(--gr-surface);
+    border-top: 1px solid var(--gr-border);
+    color: var(--gr-muted);
+    font-size: 0.88rem;
+    padding: 1.45rem 0;
+    margin-top: 3.5rem;
+}
+
+.gr-footer strong {
+    font-family: var(--gr-font-serif);
+    color: var(--gr-primary);
+    font-size: 1rem;
+}

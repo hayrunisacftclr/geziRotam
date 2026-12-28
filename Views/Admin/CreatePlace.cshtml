@@ -1,0 +1,84 @@
+@model Place
+@{
+    ViewData["Title"] = "Yeni Mekan Ekle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <a asp-controller="Admin" asp-action="Index" asp-route-tab="places" class="small text-muted">&larr; Yönetim Paneline Dön</a>
+        </div>
+
+        <div class="gr-panel">
+            <h1 class="h4 fw-bold mb-4">Yeni Mekan Ekle</h1>
+
+            <form asp-controller="Admin" asp-action="CreatePlace" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="CityID" class="form-label fw-medium"></label>
+                        <select asp-for="CityID" asp-items="ViewBag.Cities" class="form-select">
+                            <option value="">Şehir seçiniz</option>
+                        </select>
+                        <span asp-validation-for="CityID" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Category" class="form-label fw-medium"></label>
+                        <select asp-for="Category" asp-items="ViewBag.Categories" class="form-select"></select>
+                        <span asp-validation-for="Category" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PlaceName" class="form-label fw-medium"></label>
+                    <input asp-for="PlaceName" class="form-control" placeholder="Örn: Galata Kulesi" />
+                    <span asp-validation-for="PlaceName" class="text-danger small"></span>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-5">
+                        <label asp-for="EntranceFee" class="form-label fw-medium"></label>
+                        <input asp-for="EntranceFee"
+                               type="number"
+                               step="0.01"
+                               min="0"
+                               value="@Model.EntranceFee.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)"
+                               class="form-control" />
+                        <div class="form-text">0 girildiğinde Ücretsiz olarak görünür. Restoranlar için 0 bırakabilirsiniz.</div>
+                        <span asp-validation-for="EntranceFee" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-7">
+                        <label asp-for="ImageUrl" class="form-label fw-medium"></label>
+                        <input asp-for="ImageUrl" class="form-control" placeholder="/görseller/mekan-adi.jpg" />
+                        <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label fw-medium"></label>
+                    <input asp-for="Address" class="form-control" placeholder="Açık adres bilgisi" />
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label fw-medium"></label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Mekan hakkında kısa açıklama..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">Ziyaretçilere göster (Aktif)</label>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-gr-primary px-4">Kaydet</button>
+                    <a asp-controller="Admin" asp-action="Index" asp-route-tab="places" class="btn btn-gr-subtle">Vazgeç</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

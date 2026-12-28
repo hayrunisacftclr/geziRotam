@@ -1,0 +1,45 @@
+@model City
+@{
+    ViewData["Title"] = "Şehir Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <a asp-controller="Admin" asp-action="Index" asp-route-tab="cities" class="small text-muted">&larr; Yönetim Paneline Dön</a>
+        </div>
+
+        <div class="gr-panel">
+            <h1 class="h4 fw-bold mb-4">Şehir Bilgilerini Düzenle</h1>
+
+            <form asp-controller="Admin" asp-action="EditCity" asp-route-id="@Model.CityID" method="post">
+                <input type="hidden" asp-for="CityID" />
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="CityName" class="form-label fw-medium"></label>
+                    <input asp-for="CityName" class="form-control" />
+                    <span asp-validation-for="CityName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ImageUrl" class="form-label fw-medium"></label>
+                    <input asp-for="ImageUrl" class="form-control" />
+                    <div class="form-text">Görsel yolu /görseller/ klasörünü işaret etmelidir.</div>
+                    <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label fw-medium"></label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-gr-primary px-4">Güncelle</button>
+                    <a asp-controller="Admin" asp-action="Index" asp-route-tab="cities" class="btn btn-gr-subtle">Vazgeç</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

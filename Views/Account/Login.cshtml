@@ -1,0 +1,44 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="gr-panel">
+            <h1 class="h4 fw-bold mb-1">Giriş Yap</h1>
+            <p class="text-muted small mb-4">Kişisel gezi rotanızı oluşturmak ve yönetmek için hesabınıza giriş yapın.</p>
+
+            <form asp-controller="Account" asp-action="Login" method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-medium"></label>
+                    <input asp-for="Email" class="form-control" placeholder="ornek@gezirotam.com" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label fw-medium"></label>
+                    <input asp-for="Password" class="form-control" placeholder="Şifreniz" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-gr-primary w-100 mb-3">Giriş Yap</button>
+            </form>
+
+            <div class="text-center small text-muted mb-4">
+                Henüz hesabınız yok mu?
+                <a asp-controller="Account" asp-action="Register" class="fw-semibold">Kayıt Ol</a>
+            </div>
+
+            <div class="border-top pt-3 small text-muted" style="border-color: var(--gr-border) !important;">
+                <div class="fw-semibold text-dark mb-1">Hazır Hesaplar:</div>
+                <div>Gezgin: <code>gezgin@gezirotam.com</code> / <code>123456</code></div>
+                <div>Yönetici: <code>admin@gezirotam.com</code> / <code>123456</code></div>
+            </div>
+        </div>
+    </div>
+</div>

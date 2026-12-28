@@ -1,0 +1,210 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div>
+        <h1 class="gr-section-title">Yönetim Paneli</h1>
+        <p class="gr-section-subtitle">Şehirleri, gezilecek yerleri ve yöresel lezzetleri tek ekrandan yönetin.</p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="Admin" asp-action="CreatePlace" class="btn btn-sm btn-gr-primary">+ Yeni Mekan</a>
+        <a asp-controller="Admin" asp-action="CreateFood" class="btn btn-sm btn-gr-outline">+ Yeni Yemek</a>
+        <a asp-controller="Admin" asp-action="CreateCity" class="btn btn-sm btn-gr-subtle">+ Yeni Şehir</a>
+    </div>
+</div>
+
+<ul class="nav nav-tabs gr-tabs mb-0" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link @(Model.ActiveTab == "cities" ? "active" : "")"
+           asp-controller="Admin" asp-action="Index" asp-route-tab="cities">
+            Şehirler (@Model.Cities.Count)
+        </a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link @(Model.ActiveTab == "places" ? "active" : "")"
+           asp-controller="Admin" asp-action="Index" asp-route-tab="places">
+            Mekanlar (@Model.Places.Count)
+        </a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link @(Model.ActiveTab == "foods" ? "active" : "")"
+           asp-controller="Admin" asp-action="Index" asp-route-tab="foods">
+            Yemekler (@Model.Foods.Count)
+        </a>
+    </li>
+</ul>
+
+<div class="gr-panel" style="border-top-left-radius: 0;">
+    @if (Model.ActiveTab == "cities")
+    {
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-semibold mb-0">Şehir Listesi</h2>
+            <a asp-controller="Admin" asp-action="CreateCity" class="btn btn-sm btn-gr-primary">Yeni Şehir Ekle</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table gr-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Görsel</th>
+                        <th>Şehir Adı</th>
+                        <th>Açıklama</th>
+                        <th>Mekan</th>
+                        <th>Yemek</th>
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var city in Model.Cities)
+                    {
+                        <tr>
+                            <td>
+                                <div class="gr-thumb-wrap">
+                                    <img src="@city.ImageUrl"
+                                         alt="@city.CityName"
+                                         class="gr-thumb-img"
+                                         data-fallback-img
+                                         data-fallback-mode="thumb"
+                                         onerror="handleImageFallback(this)" />
+                                </div>
+                            </td>
+                            <td class="fw-semibold">@city.CityName</td>
+                            <td class="text-muted" style="max-width: 380px;">@city.Description</td>
+                            <td>@city.Places.Count</td>
+                            <td>@city.Foods.Count</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-controller="Cities" asp-action="Details" asp-route-id="@city.CityID"
+                                   class="btn btn-sm btn-gr-subtle me-1">Görüntüle</a>
+                                <a asp-controller="Admin" asp-action="EditCity" asp-route-id="@city.CityID"
+                                   class="btn btn-sm btn-gr-outline">Düzenle</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (Model.ActiveTab == "foods")
+    {
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-semibold mb-0">Yöresel Lezzetler</h2>
+            <a asp-controller="Admin" asp-action="CreateFood" class="btn btn-sm btn-gr-primary">Yeni Yemek Ekle</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table gr-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Görsel</th>
+                        <th>Yemek Adı</th>
+                        <th>Şehir</th>
+                        <th>Açıklama</th>
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var food in Model.Foods)
+                    {
+                        <tr>
+                            <td>
+                                <div class="gr-thumb-wrap">
+                                    <img src="@food.ImageUrl"
+                                         alt="@food.FoodName"
+                                         class="gr-thumb-img"
+                                         data-fallback-img
+                                         data-fallback-mode="thumb"
+                                         onerror="handleImageFallback(this)" />
+                                </div>
+                            </td>
+                            <td class="fw-semibold">@food.FoodName</td>
+                            <td>@food.City?.CityName</td>
+                            <td class="text-muted" style="max-width: 380px;">@food.Description</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-controller="Admin" asp-action="EditFood" asp-route-id="@food.FoodID"
+                                   class="btn btn-sm btn-gr-outline me-1">Düzenle</a>
+                                <form asp-controller="Admin" asp-action="DeleteFood" asp-route-id="@food.FoodID"
+                                      method="post" class="d-inline m-0"
+                                      data-api-delete-food="@food.FoodID">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-semibold mb-0">Gezilecek Mekanlar</h2>
+            <a asp-controller="Admin" asp-action="CreatePlace" class="btn btn-sm btn-gr-primary">Yeni Mekan Ekle</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table gr-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Görsel</th>
+                        <th>Mekan Adı</th>
+                        <th>Şehir</th>
+                        <th>Kategori</th>
+                        <th>Giriş Ücreti</th>
+                        <th>Durum</th>
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var place in Model.Places)
+                    {
+                        <tr class="@(place.IsActive ? "" : "opacity-75")">
+                            <td>
+                                <div class="gr-thumb-wrap">
+                                    <img src="@place.ImageUrl"
+                                         alt="@place.PlaceName"
+                                         class="gr-thumb-img"
+                                         data-fallback-img
+                                         data-fallback-mode="thumb"
+                                         onerror="handleImageFallback(this)" />
+                                </div>
+                            </td>
+                            <td class="fw-semibold">@place.PlaceName</td>
+                            <td>@place.City?.CityName</td>
+                            <td><span class="gr-tag">@place.Category</span></td>
+                            <td>@(place.Category == "Restoran" ? "—" : (place.EntranceFee == 0 ? "Ücretsiz" : $"{place.EntranceFee:N0} TL"))</td>
+                            <td>
+                                @if (place.IsActive)
+                                {
+                                    <span class="gr-status-active" data-place-status>Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="gr-status-passive" data-place-status>Pasif</span>
+                                }
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a asp-controller="Admin" asp-action="EditPlace" asp-route-id="@place.PlaceID"
+                                   class="btn btn-sm btn-gr-outline me-1">Düzenle</a>
+                                <form asp-controller="Admin" asp-action="TogglePlaceStatus" asp-route-id="@place.PlaceID"
+                                      method="post" class="d-inline m-0"
+                                      data-api-toggle-place="@place.PlaceID">
+                                    @if (place.IsActive)
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-gr-subtle">Pasife Al</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-gr-primary">Aktif Et</button>
+                                    }
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

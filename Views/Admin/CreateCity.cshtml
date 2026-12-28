@@ -1,0 +1,44 @@
+@model City
+@{
+    ViewData["Title"] = "Yeni Şehir Ekle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <a asp-controller="Admin" asp-action="Index" asp-route-tab="cities" class="small text-muted">&larr; Yönetim Paneline Dön</a>
+        </div>
+
+        <div class="gr-panel">
+            <h1 class="h4 fw-bold mb-4">Yeni Şehir Ekle</h1>
+
+            <form asp-controller="Admin" asp-action="CreateCity" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="CityName" class="form-label fw-medium"></label>
+                    <input asp-for="CityName" class="form-control" placeholder="Örn: Antalya" />
+                    <span asp-validation-for="CityName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ImageUrl" class="form-label fw-medium"></label>
+                    <input asp-for="ImageUrl" class="form-control" placeholder="/görseller/antalya.jpg" />
+                    <div class="form-text">Fotoğrafı wwwroot/görseller/ klasörüne yerleştirin (Örn: /görseller/antalya.jpg).</div>
+                    <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label fw-medium"></label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Şehir hakkında kısa tanıtım yazısı..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-gr-primary px-4">Kaydet</button>
+                    <a asp-controller="Admin" asp-action="Index" asp-route-tab="cities" class="btn btn-gr-subtle">Vazgeç</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
